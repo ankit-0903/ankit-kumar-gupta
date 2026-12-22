@@ -25,7 +25,7 @@ export function RevealWrapper({ children, className = '', delay = 0 }: { childre
     <div
       ref={ref}
       className={`reveal-hidden ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
