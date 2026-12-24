@@ -5,7 +5,7 @@ import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { RevealWrapper } from "../layout/RevealWrapper";
 
 export function Contact() {
-  const { titles } = usePortfolioData();
+  const { titles, socials } = usePortfolioData();
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -15,8 +15,14 @@ export function Contact() {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
+    const formspreeUrl = process.env.NEXT_PUBLIC_FORMSPREE_URL?.trim();
+    if (!formspreeUrl) {
+      setStatus('error');
+      return;
+    }
+
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FORMSPREE_URL || '', {
+      const response = await fetch(formspreeUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -53,7 +59,7 @@ export function Contact() {
               I&apos;m actively looking for new opportunities, and my inbox is always open. Whether you have a question, a project idea, or just want to say hi, I&apos;ll try my best to get back to you!
             </p>
             <a
-              href="mailto:ankit.kumar121897@gmail.com"
+              href={`mailto:${socials.gmail}`}
               className="inline-block text-accent bg-transparent border border-accent rounded px-8 py-4 font-mono text-sm leading-none transition-all duration-300 hover:bg-accent/10 hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_var(--color-accent)]"
             >
               Say Hello!
